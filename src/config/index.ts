@@ -3,6 +3,7 @@ import { type CheckOptions, logError } from "@suseejs/susee_bundler";
 import { type MinifyOptions } from "oxc-minify";
 import path from "node:path";
 import fs from "node:fs";
+import { pathToFileURL } from "node:url";
 
 export type OutputFormat = ("commonjs" | "esm")[];
 export interface EntryPoint {
@@ -50,7 +51,7 @@ export interface EntryPoint {
   /**
    * Minify the bundled output.
    *
-   * Pass `true` for default minification, or an object with custom `MinifyOptions`.
+   * Pass `true` for default minification, or an object with custom MinifyOptions.
    *
    * default - false
    */
@@ -206,7 +207,7 @@ async function finalSuseeConfig(): Promise<BuildOptions | undefined> {
   const configPath = getSuseeConfigPath();
   if (configPath) {
     const _default: { default: SuSeeConfig } = await import(
-      configPath as string
+      pathToFileURL(configPath).href
     );
     const config = _default.default;
     return generateBuildOptions(config);
