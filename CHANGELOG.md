@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.1] - 2026-12-12
+
+### Added
+
+- Cross-platform tests for loading configuration files from paths containing URL-special characters.
+
+### Fixed
+
+- Configuration files now load correctly when their paths contain URL-special characters, such as spaces or `#`.
+
 ## [3.0.0] - 2026-10-10
 
 susee v3.0.0 is driven by the **core bundler upgrade** — `@suseejs/susee_bundler` from `^0.2.4` to `^0.3.0` (released today as [`v0.3.0`](https://github.com/suseejs/susee_bundler/releases/tag/v0.3.0) in the [`susee_bundler`](https://github.com/suseejs/susee_bundler) repository). Most of the changes below live in the core bundler; this repo bumps the dependency, adjusts package metadata, and updates documentation.
