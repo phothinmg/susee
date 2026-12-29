@@ -36,6 +36,21 @@ describe("suseeCompiler", () => {
     assert.ok(result.code.includes("export"));
   });
 
+  test("emits the value binding from a mixed value and type import", () => {
+    const result = suseeCompiler({
+      sourceCode: 'import {foo,type foo} from "foo";\nexport const value = foo;\n',
+      fileName: "mixed-import.ts",
+      compilerOptions: {
+        outDir: "dist",
+        module: ts6.ModuleKind.ES2020,
+        target: ts6.ScriptTarget.Latest,
+      },
+    });
+
+    assert.match(result.code, /import\s*\{\s*foo\s*\}\s*from\s*["']foo["']/);
+    assert.ok(!result.code.includes("type"));
+  });
+
   test("produces declaration file when declaration is enabled", () => {
     const code = "export const d = 1;\n";
     const result = suseeCompiler({

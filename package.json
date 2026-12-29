@@ -1,6 +1,6 @@
 {
   "name": "susee",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "description": "A high-performance TypeScript library bundler",
   "type": "module",
   "main": "dist/index.cjs",
@@ -65,7 +65,7 @@
     "test": "oxnode --test tests/**/*.test.ts"
   },
   "dependencies": {
-    "@suseejs/susee_bundler": "^0.3.0",
+    "@suseejs/susee_bundler": "^0.3.2",
     "@suseejs/ts6": "^1.0.0",
     "oxc-minify": "^0.148.0"
   },
